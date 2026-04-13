@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Edit Data</title>
+</head>
+<body>
+
+<h1 align="center">Update Data</h1>
+
+<div align="center">
+
+<form action="/updateData" method="post" enctype="multipart/form-data">
+
+  <input type="hidden" name="id" value="<%= singleData._id %>">
+
+  <input type="text" name="name" value="<%= singleData.name %>" required><br><br>
+  <input type="number" name="age" value="<%= singleData.age %>" required><br><br>
+  <input type="text" name="city" value="<%= singleData.city %>" required><br><br>
+
+  <p>Old Image:</p>
+  <img src="/<%= singleData.image %>" width="80"><br><br>
+
+  <input type="file" name="image"><br><br>
+
+  <button type="submit">Update</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

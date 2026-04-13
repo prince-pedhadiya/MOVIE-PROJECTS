@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CRUD App</title>
+</head>
+<body>
+
+<h1 align="center">Add Data</h1>
+
+<!-- ADD FORM -->
+<div align="center">
+<form action="/addData" method="post" enctype="multipart/form-data">
+
+    <input type="text" name="name" placeholder="Enter Name" required><br><br>
+    <input type="number" name="age" placeholder="Enter Age" required><br><br>
+    <input type="text" name="city" placeholder="Enter City" required><br><br>
+    <input type="file" name="image" required><br><br>
+
+    <button type="submit">Add</button>
+
+</form>
+</div>
+
+<hr>
+
+<!-- DATA TABLE -->
+<h2 align="center">All Data</h2>
+
+<table border="1" align="center" cellpadding="10">
+<tr>
+    <th>Name</th>
+    <th>Age</th>
+    <th>City</th>
+    <th>Image</th>
+    <th>Action</th>
+</tr>
+
+<% data.forEach((item) => { %>
+<tr>
+    <td><%= item.name %></td>
+    <td><%= item.age %></td>
+    <td><%= item.city %></td>
+    <td>
+        <img src="/<%= item.image %>" width="60">
+    </td>
+    <td>
+        <a href="/editData?id=<%= item._id %>">Edit</a> |
+        <a href="/deleteData?id=<%= item._id %>">Delete</a>
+    </td>
+</tr>
+<% }) %>
+
+</table>
+
+</body>
+</html>
